@@ -40,7 +40,7 @@ laminr_status()
 #> ℹ To change the instance, use `ln <- import_module("lamindb"); ln$connect()`
 #> ℹ Run `get_current_lamin_settings()` to see the full settings information
 #> 
-#> ── Python 3.13.18 (main, Nov 11 2026, 00:17:48) [Clang 23.1.3 ] ──
+#> ── Python 3.13.18 (main, Dec  1 2026, 15:54:21) [Clang 23.1.3 ] ──
 #> 
 #> ✔ lamindb v2.12.2
 #> ✔ lamin_cli v1.22.0
@@ -52,8 +52,8 @@ laminr_status()
 #> ✖ cellregistry
 #> ✖ omop
 #> ✔ scipy v1.18.1
-#> ✔ numpy v2.5.4
-#> ✔ pandas v3.1.1
+#> ✔ numpy v2.5.5
+#> ✔ pandas v3.1.2
 #> 
 #> ℹ Run `reticulate::py_config()` and `reticulate::py_require()` for more
 #>   information
