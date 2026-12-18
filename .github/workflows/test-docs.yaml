@@ -33,13 +33,6 @@ jobs:
           sudo apt-get update
           sudo apt install -y graphviz
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v6
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
-
       - name: Set up Pandoc
         uses: r-lib/actions/setup-pandoc@v2
 
@@ -100,8 +93,10 @@ jobs:
         shell: Rscript {0}
 
       - name: Upload main docs
+        env:
+          LAMIN_API_KEY: ${{ secrets.LAMIN_API_KEY_LAMINDB_DEV_BOT }}
         run: |
-          pip install laminci@git+https://github.com/laminlabs/laminci
+          pip install "laminci[save-docs]@git+https://github.com/laminlabs/laminci"
           laminci upload-docs --dir ./test-docs
 
       - name: Build LaminR docs
