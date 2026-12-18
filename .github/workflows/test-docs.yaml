@@ -92,6 +92,11 @@ jobs:
           Rd2md::render_refman(output_file = "test-docs/manual.md")
         shell: Rscript {0}
 
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
       - name: Upload main docs
         env:
           LAMIN_API_KEY: ${{ secrets.LAMIN_API_KEY_LAMINDB_DEV_BOT }}
