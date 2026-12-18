@@ -96,7 +96,8 @@ jobs:
         env:
           LAMIN_API_KEY: ${{ secrets.LAMIN_API_KEY_LAMINDB_DEV_BOT }}
         run: |
-          pip install "laminci[save-docs]@git+https://github.com/laminlabs/laminci"
+          pip install uv
+          uv pip install --system "laminci[save-docs]@git+https://github.com/laminlabs/laminci" git+https://github.com/laminlabs/lndocs
           laminci upload-docs --dir ./test-docs
 
       - name: Build LaminR docs
